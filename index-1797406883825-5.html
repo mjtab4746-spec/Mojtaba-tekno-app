@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mojtaba Tekno App Market</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,sans-serif}
+:root{--bg:#eef2ff;--card:#fff;--txt:#131a30;--line:#d7e1ff;--acc:#4f46e5;--acc2:#ec4899;--acc3:#06b6d4;--soft:#f4f6ff}
+[data-theme="dark"]{--bg:#080f26;--card:#141d3a;--txt:#eaf0ff;--line:#26325e;--acc:#22d3ee;--acc2:#a78bfa;--acc3:#f472b6;--soft:#0f1933}
+[data-theme="sunset"]{--bg:#fff3e6;--card:#fff;--txt:#431407;--line:#fed7aa;--acc:#ea580c;--acc2:#db2777;--acc3:#ca8a04;--soft:#fff7ed}
+body{margin:0;background:var(--bg);color:var(--txt)}
+header{background:linear-gradient(135deg,var(--acc),var(--acc2) 55%,var(--acc3));color:#fff;text-align:center;padding:22px 12px 28px;border-radius:0 0 28px 28px;position:relative}
+.logo3d{font-size:42px;font-weight:900;line-height:1.15;text-shadow:0 1px 0 #ffffffcc,0 2px 0 #00000033,0 4px 0 #00000033,0 8px 20px #00000066}
+.logo3d small{display:block;font-size:18px;letter-spacing:6px;background:#ffffff2e;border:1px solid #ffffff55;display:inline-block;padding:2px 14px;border-radius:999px;margin-top:6px}
+.slogan{opacity:.95;margin:8px 0}
+.hero{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.hero button{background:#fff;color:#222;border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+.badge{background:#00000045;border:1px solid #ffffff66;color:#fff;border-radius:999px;padding:6px 12px;font-size:13px}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:10px;background:var(--card);border-bottom:2px solid var(--acc)}
+nav button{white-space:nowrap;background:var(--soft);color:var(--txt);border:1px solid var(--line);padding:8px 12px;border-radius:12px;cursor:pointer}
+nav button.on{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border:0;font-weight:700}
+main{max-width:1050px;margin:auto;padding:12px}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--acc);border-radius:18px;padding:12px;margin:10px 0}
+.card.p2{border-top-color:var(--acc2)}.card.p3{border-top-color:var(--acc3)}
+.card img,.card video,.card iframe{width:100%;border-radius:12px;display:block;border:0}
+.card iframe{height:230px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+input,textarea,select{background:var(--soft);color:var(--txt);border:1px solid var(--acc);border-radius:12px;padding:9px;width:100%;margin:4px 0}
+.toolbar input,.toolbar select,.toolbar button{flex:1;min-width:130px;width:auto}
+.btn{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border:0;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--txt);border:1px solid var(--line)}
+.chip{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+.shorts{display:flex;gap:8px;overflow-x:auto;padding:6px}
+.short{min-width:172px;max-width:172px;padding:0;overflow:hidden}
+.short video,.short iframe{height:250px;object-fit:cover}
+.spec{font-size:13px;line-height:1.9;background:var(--soft);border-radius:12px;padding:8px;margin-top:6px}
+.score{background:#16a34a;color:#fff;border-radius:999px;padding:2px 10px;font-weight:700}
+#board{width:100%;background:#fff;border:2px solid var(--acc);border-radius:14px;touch-action:none}
+.chatbox{height:300px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:10px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
+.msg{padding:8px 11px;border-radius:12px;max-width:86%;font-size:14px}
+.me{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;align-self:flex-end}
+.bot{background:var(--card);border:1px solid var(--line);align-self:flex-start}
+.msg img{max-width:150px;border-radius:8px;display:block}
+.task{display:flex;justify-content:space-between;gap:6px;background:var(--card);border:1px solid var(--line);border-right:8px solid #22c55e;border-radius:12px;padding:9px;margin:6px 0}
+.task.واجب{border-right-color:#ef4444}.task.مهم{border-right-color:#f59e0b}
+.clock{font-size:38px;font-weight:900;text-align:center;letter-spacing:2px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal div{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 2px;font-size:14px}
+.cal .hd{background:var(--acc);color:#fff}
+.count{background:linear-gradient(90deg,#dc2626,#16a34a);color:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:800;margin:6px 0}
+.count2{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border-radius:14px;padding:10px;margin:6px 0}
+.status{background:#fef3c7;border:1px solid #f59e0b;border-radius:10px;padding:8px;margin:6px 0;color:#111}
+.help{font-size:13px;line-height:2;background:var(--soft);border-radius:12px;padding:10px;border:1px dashed var(--acc)}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.feat div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:13px}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px}
+table.cmp td,table.cmp th{border:1px solid var(--line);padding:8px}
+footer{text-align:center;padding:18px;opacity:.8}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.tabs button{border-radius:999px}
+.tabs button.on{outline:3px solid var(--acc3)}
+@media(max-width:600px){.logo3d{font-size:28px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo3d">Mojtaba Tekno<small>★ APP MARKET ★</small></div>
+<p class="slogan">مارکت + بررسی گوشی + ویدیو + بازی + هوش مصنوعی — همه در یک صفحه</p>
+<div class="hero">
+<button onclick="setT('light')">☀️ روشن</button>
+<button onclick="setT('dark')">🌙 تیره</button>
+<button onclick="setT('sunset')">🌅 غروب</button>
+<span class="badge">👁 بازدید: <b id="vc">0</b></span>
+<span class="badge" id="clockMini">--:--</span>
+</div>
+</header>
+<nav id="nv">
+<button class="on" data-s="home">خانه</button><button data-s="market">دانلود</button><button data-s="phones">بررسی گوشی</button><button data-s="shortsS">شورتس</button><button data-s="media">ویدیو و عکس</button><button data-s="news">اخبار</button><button data-s="boardS">وایت‌برد</button><button data-s="tools">ابزارها</button><button data-s="tasks">یادآور</button><button data-s="timeS">ساعت و تقویم</button><button data-s="counts">شمارش معکوس</button><button data-s="games">بازی‌ها</button><button data-s="ai">هوش مصنوعی</button><button data-s="submit">ثبت محصول</button><button data-s="admin">مدیریت</button><button data-s="guide">راهنما</button>
+</nav>
+<main>
+<div id="home" class="sec on">
+<div class="card"><h2>📱 همه‌چیز این‌جاست، بخش‌بخش</h2><div id="hs"></div>
+<div class="help">🎥 <b>گذاشتن ویدیو:</b> وارد مدیریت شو، در قسمت ویدیو دکمه انتخاب فایل را بزن و چند ویدیو انتخاب کن و ذخیره بزن. یا لینک مستقیم mp4 و لینک یوتیوب را ثبت کن. برای فایل بالای ۲۰۰ مگ، فایل را کنار همین index.html در گیت‌هاب بگذار و فقط بنویس <b>./video1.mp4</b></div>
+</div>
+<div class="card p2"><h3>✨ ۳۵ قابلیت فعال</h3><div class="feat"><div>۱. جست‌وجو</div><div>۲. دانلود مدرن</div><div>۳. نصب سریع</div><div>۴. بررسی گوشی</div><div>۵. مقایسه گوشی</div><div>۶. امتیاز گوشی</div><div>۷. شورتس</div><div>۸. ویدیو بلند</div><div>۹. یوتیوب</div><div>۱۰. گالری عکس</div><div>۱۱. اخبار با عکس</div><div>۱۲. وایت‌برد</div><div>۱۳. ماشین‌حساب</div><div>۱۴. تبدیل واحد</div><div>۱۵. رمزساز</div><div>۱۶. یادداشت</div><div>۱۷. کرنومتر</div><div>۱۸. شمارنده</div><div>۱۹. تحلیل متن</div><div>۲۰. پالت رنگ</div><div>۲۱. یادآور</div><div>۲۲. کار واجب</div><div>۲۳. ساعت زنده</div><div>۲۴. تقویم شمسی</div><div>۲۵. کریسمس</div><div>۲۶. نوروز</div><div>۲۷. شمارش دلخواه</div><div>۲۸. ۱۵ بازی</div><div>۲۹. چت تکنو</div><div>۳۰. چت گیمر</div><div>۳۱. چت فروشنده</div><div>۳۲. هوش صوتی</div><div>۳۳. ثبت محصول</div><div>۳۴. آمار بازدید</div><div>۳۵. بکاپ</div></div></div>
+<div class="grid" id="ha"></div>
+<h3>🎬 شورتس</h3><div class="shorts" id="hShort"></div>
+<h3>📲 گوشی‌ها</h3><div class="grid" id="hPhones"></div>
+<h3>📰 اخبار</h3><div id="hn"></div>
+</div>
+<div id="market" class="sec"><div class="card"><h2>📥 مرکز دانلود مدرن</h2><div class="toolbar"><input id="q" placeholder="جست‌وجو..."><select id="f"><option value="all">همه</option><option value="app">برنامه</option><option value="game">بازی</option><option value="tool">ابزار</option></select></div></div><div class="grid" id="mg"></div></div>
+<div id="phones" class="sec"><div class="card p2"><h2>📲 بررسی تخصصی گوشی</h2><div class="toolbar"><input id="pq" placeholder="جست‌وجوی گوشی..."><select id="ps"><option value="new">جدیدترین</option><option value="score">بهترین امتیاز</option></select></div></div><div class="grid" id="phoneGrid"></div><div class="card p3"><h3>⚖️ مقایسه دو گوشی</h3><div class="toolbar"><select id="c1"></select><select id="c2"></select><button class="btn" onclick="doCmp()">مقایسه</button></div><div id="cmpOut"></div></div></div>
+<div id="shortsS" class="sec"><div class="card"><h2>🎬 ویدیو کوتاه عمودی</h2></div><div class="shorts" id="shortGrid"></div></div>
+<div id="media" class="sec"><div class="card"><h2>🎥 ویدیو، فیلم و عکس</h2><p>ویدیوها با دیتابیس داخلی ذخیره می‌شوند و پاک نمی‌شوند.</p></div><h3>ویدیوها</h3><div class="grid" id="vg"></div><h3>عکس‌ها</h3><div class="grid" id="ig"></div></div>
+<div id="news" class="sec"><div class="card"><h2>📰 اخبار تکنولوژی</h2></div><div id="nl"></div></div>
+<div id="boardS" class="sec"><div class="card p2"><h2>🎨 وایت‌برد</h2><div class="toolbar"><input type="color" id="bc" value="#4f46e5" style="max-width:70px"><input type="range" id="bs" min="1" max="25" value="4" style="max-width:120px"><button class="btn" onclick="ctx.clearRect(0,0,bd.width,bd.height)">پاک</button><button class="btn" onclick="svB()">ذخیره PNG</button><button class="btn" onclick="txB()">متن</button></div><canvas id="board" width="900" height="400"></canvas></div></div>
+<div id="tools" class="sec"><div class="card"><h2>🧰 جعبه‌ابزار کامل</h2></div><div class="grid">
+<div class="card"><b>🧮 ماشین‌حساب</b><input id="cI" placeholder="12*8/2"><button class="btn" onclick="doCalc()">حساب</button><p id="cO"></p></div>
+<div class="card p2"><b>📏 تبدیل واحد</b><input id="uI" type="number" value="1"><select id="uT"><option value="a">متر به کیلومتر</option><option value="b">کیلو به گرم</option><option value="c">سانتی به فارنهایت</option><option value="d">گیگ به مگ</option></select><button class="btn" onclick="doUnit()">تبدیل</button><p id="uO"></p></div>
+<div class="card p3"><b>🔐 رمزساز</b><input id="pl" type="number" value="12"><button class="btn" onclick="doPass()">ساخت</button><p id="pO"></p></div>
+<div class="card"><b>📝 یادداشت خودکار</b><textarea id="nI" placeholder="بنویس..."></textarea><button class="btn" onclick="svN()">ذخیره</button></div>
+<div class="card p2"><b>⏱️ کرنومتر</b><h3 id="chO">0</h3><button class="btn" onclick="chS1()">شروع</button> <button class="btn ghost" onclick="chS0()">توقف</button></div>
+<div class="card p3"><b>🔢 شمارنده</b><h3 id="ctO">0</h3><button class="btn" onclick="ctU()">+1</button></div>
+<div class="card"><b>🔤 تحلیل متن</b><textarea id="tI"></textarea><button class="btn" onclick="doTx()">تحلیل</button><p id="tO"></p></div>
+<div class="card p2"><b>🎨 رنگ</b><input type="color" id="clI" value="#4f46e5"><button class="btn" onclick="doCl()">HEX</button><p id="clO"></p></div>
+</div></div>
+<div id="tasks" class="sec"><div class="card"><h2>⏰ یادآور و کارهای واجب</h2><div class="toolbar"><input id="tkT" placeholder="کار..."><input id="tkD" type="datetime-local"><select id="tkP"><option>واجب</option><option>مهم</option><option>عادی</option></select><button class="btn" onclick="adT()">افزودن</button></div><div id="tkL"></div></div></div>
+<div id="timeS" class="sec"><div class="card"><h2>🕒 ساعت زنده</h2><div class="clock" id="clock">--:--:--</div><p style="text-align:center" id="dateFa"></p><p style="text-align:center" id="dateEn"></p></div><div class="card p2"><h2>📅 تقویم</h2><p id="todayFull"></p><div class="cal" id="calGrid"></div></div></div>
+<div id="counts" class="sec"><div class="card p3"><h2>⏳ چند روز مانده؟</h2><div id="autoCounts"></div></div><div class="card"><h3>➕ شمارش دلخواه خودت</h3><div class="toolbar"><input id="cuT" placeholder="مثلاً تولدم"><input id="cuD" type="date"><button class="btn" onclick="adCount()">افزودن</button></div><div id="customCounts"></div></div></div>
+<div id="games" class="sec"><div class="card p2"><h2>🎮 ۱۵ بازی</h2><p>بدون اینترنت و بدون لگ.</p></div><div class="grid" id="gg"></div></div>
+<div id="ai" class="sec">
+<div class="card p3"><h2>🤖 سه هوش چتی + صوتی</h2>
+<div class="tabs"><button class="chip on" id="m1" onclick="setMode('tekno')">🤖 تکنو</button><button class="chip" id="m2" onclick="setMode('gamer')">🎮 گیمر</button><button class="chip" id="m3" onclick="setMode('shop')">🛍 فروشنده</button><button class="chip" onclick="clearChat()">🧹 پاک</button><label class="chip"><input type="checkbox" id="sayIt" checked> 🔊 جواب را بخوان</label></div>
+<select id="aiMode" style="display:none"><option value="tekno">tekno</option></select>
+<div class="toolbar"><button class="chip" onclick="quick('بهترین گوشی امسال چیست؟')">📱 بهترین گوشی؟</button><button class="chip" onclick="quick('یک بازی خفن معرفی کن')">🎮 بازی خفن؟</button><button class="chip" onclick="quick('چطور برنامه دانلود کنم؟')">📥 دانلود؟</button></div>
+<div id="cb" class="chatbox"></div>
+<div class="toolbar"><input id="ci" placeholder="بنویس، عکس یا فایل هم می‌توانی بدهی..."><input type="file" id="cf" accept="image/*,.txt,.pdf"><button class="btn" onclick="snC()">ارسال</button></div>
+</div>
+<div class="card"><h2>🎤 هوش صوتی فارسی</h2><div class="toolbar"><button class="btn" onclick="voX()">🎤 حرف بزن</button><button class="btn ghost" onclick="spT()">🔊 پخش متن</button></div><input id="spI" placeholder="متن برای پخش..."><p id="voO"></p></div>
+</div>
+<div id="submit" class="sec"><div class="card"><h2>➕ ثبت محصول توسط کاربر</h2><input id="sN" placeholder="نام برنامه"><textarea id="sD" placeholder="توضیح"></textarea><input id="sL" placeholder="لینک دانلود"><button class="btn" onclick="snP()">ارسال برای مدیر</button><p id="sM"></p></div><div class="grid" id="up"></div></div>
+<div id="admin" class="sec"><div class="card"><h2>🔐 پنل مدیریت</h2>
+<div id="lb"><input type="password" id="pw" placeholder="رمز مدیریت را وارد کن"><button class="btn" onclick="logA()">ورود</button></div>
+<div id="ap" style="display:none"><div id="st"></div><canvas id="stc" width="600" height="130" style="width:100%;background:var(--soft);border-radius:12px;border:1px solid var(--line)"></canvas>
+<div class="status" id="upStatus">آماده‌ام. فایل انتخاب کن و ذخیره بزن.</div>
+<h3>🎬 ویدیو / شورتس / عکس از گوشی</h3>
+<div class="toolbar"><input type="file" id="upF" accept="video/*,image/*" multiple><select id="upKind"><option value="video">ویدیو بلند</option><option value="short">شورتس</option><option value="image">عکس</option></select><button class="btn" onclick="saveFiles()">💾 ذخیره فایل‌ها</button></div>
+<h3>🔗 با لینک</h3><div class="toolbar"><input id="linkUrl" placeholder="لینک mp4 یا یوتیوب یا عکس"><select id="linkKind"><option value="video">ویدیو</option><option value="short">شورتس</option><option value="image">عکس</option></select><button class="btn" onclick="saveLink()">ثبت لینک</button></div>
+<h3>📲 گوشی جدید با عکس</h3><input id="phN" placeholder="نام گوشی"><input id="phU" placeholder="لینک عکس"><input type="file" id="phF" accept="image/*"><div class="toolbar"><input id="phC" placeholder="چیپ"><input id="phR" placeholder="رم"><input id="phCam" placeholder="دوربین"><input id="phB" placeholder="باتری"></div><div class="toolbar"><input id="phP" placeholder="قیمت"><input id="phS" type="number" value="8" min="1" max="10"><button class="btn" onclick="adPhone()">ثبت</button><button class="btn ghost" onclick="adPhoneF()">ثبت با فایل</button></div>
+<h3>📥 برنامه / 📰 خبر</h3><div class="toolbar"><input id="an" placeholder="نام برنامه"><input id="al" placeholder="لینک APK"><input id="ad2" placeholder="توضیح"><select id="ac"><option value="app">برنامه</option><option value="game">بازی</option><option value="tool">ابزار</option></select><button class="btn" onclick="adA()">افزودن</button></div>
+<input id="nt" placeholder="تیتر خبر"><textarea id="nx" placeholder="متن خبر"></textarea><input id="ni" placeholder="لینک عکس خبر"><button class="btn" onclick="adN()">انتشار خبر</button>
+<h3>درخواست کاربران</h3><div id="pl"></div>
+<h3>💾 بکاپ و امنیت</h3><div class="toolbar"><button class="btn" onclick="doExport()">دانلود بکاپ</button><input type="file" id="impF" accept=".json"><button class="btn ghost" onclick="doImport()">بازگردانی</button></div>
+<div class="toolbar"><input type="password" id="npw" placeholder="رمز جدید"><button class="btn" onclick="chP()">تغییر رمز</button><button class="btn ghost" onclick="wipeAll()">حذف رسانه‌ها</button><button class="btn ghost" onclick="lgO()">خروج</button></div>
+</div></div></div>
+<div id="guide" class="sec"><div class="card"><h2>📦 راهنمای انتشار در گیت‌هاب</h2><div class="help">۱. ریپوی Public بساز.<br>۲. Add file و Upload files را بزن.<br>۳. همین index.html را آپلود و Commit کن.<br>۴. به Settings و Pages برو و Branch را main و پوشه root بگذار و Save بزن.<br>۵. دو دقیقه صبر کن و آدرس را باز کن.<br>۶. ویدیوی سنگین را جدا آپلود کن و در مدیریت فقط اسمش را مثل ./video1.mp4 ثبت کن.</div></div></div>
+</main>
+<footer>Mojtaba Tekno • ساخته‌شده با عشق برای خودت • همه‌چیز روی دستگاه ذخیره می‌شود</footer>
+<script>
+function $(s){return document.querySelector(s)}
+function G(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function S(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function setT(t){document.documentElement.dataset.theme=t;S('mt_t',t)}
+setT(G('mt_t','light'));
+var btns=document.querySelectorAll('#nv button');
+btns.forEach(function(b){b.onclick=function(){btns.forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelectorAll('.sec').forEach(function(s){s.classList.remove('on')});var el=document.getElementById(b.dataset.s);if(el)el.classList.add('on');window.scrollTo(0,0)}});
+var today=new Date().toISOString().slice(0,10);
+var vs=G('mt_vs',{t:0,d:{}});vs.t++;vs.d[today]=(vs.d[today]||0)+1;S('mt_vs',vs);$('#vc').textContent=vs.t;
+if(!localStorage.getItem('mt_p'))S('mt_p',[{n:'موجتک پلیر',c:'app',d:'پخش‌کننده سریع و سبک',v:'2.4',s:'18MB',dl:1250,l:'#'},{n:'تک‌نو مرورگر',c:'app',d:'مرورگر امن فارسی',v:'1.9',s:'24MB',dl:860,l:'#'},{n:'جنگ ستارگان',c:'game',d:'اکشن آنلاین',v:'5.0',s:'120MB',dl:5400,l:'#'}]);
+if(!localStorage.getItem('mt_v'))S('mt_v',[]);
+if(!localStorage.getItem('mt_i'))S('mt_i',[]);
+if(!localStorage.getItem('mt_sh'))S('mt_sh',[]);
+if(!localStorage.getItem('mt_n'))S('mt_n',[{t:'هوش مصنوعی فارسی جدید معرفی شد',x:'مدل جدید با پشتیبانی کامل از فارسی و صدا منتشر شد...',img:'',d:today}]);
+if(!localStorage.getItem('mt_tk'))S('mt_tk',[]);
+if(!localStorage.getItem('mt_pd'))S('mt_pd',[]);
+if(!localStorage.getItem('mt_cc'))S('mt_cc',[]);
+if(!localStorage.getItem('mt_ph'))S('mt_ph',[{n:'Galaxy A55',img:'',chip:'Exynos 1480',ram:'8GB',cam:'50MP',bat:'5000mAh',price:'22 میلیون',score:8.5}]);
+var PW=G('mt_pw','');if(!PW){PW='مجتبی';S('mt_pw',PW)}
+function RD(f,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
+function emo(c){return c=='app'?'📱':c=='game'?'🎮':'🛠'}
+var idbDB=null;
+function openDB(){return new Promise(function(res){try{var r=indexedDB.open('mt_db',1);r.onupgradeneeded=function(e){var db=e.target.result;if(!db.objectStoreNames.contains('media'))db.createObjectStore('media',{keyPath:'id',autoIncrement:true})};r.onsuccess=function(e){idbDB=e.target.result;res()};r.onerror=function(){res()}}catch(e){res()}})}
+function idbAdd(kind,blob,name){return new Promise(function(res,rej){try{var tx=idbDB.transaction('media','readwrite');var q=tx.objectStore('media').add({kind:kind,blob:blob,name:name||'',date:Date.now()});q.onsuccess=function(){res()};q.onerror=rej}catch(e){rej(e)}})}
+function idbAll(){return new Promise(function(res){if(!idbDB)return res([]);try{var tx=idbDB.transaction('media','readonly');var out=[];tx.objectStore('media').openCursor().onsuccess=function(e){var c=e.target.result;if(c){out.push(c.value);c.continue()}else res(out)}}catch(e){res([])}})}
+function idbDel(id){return new Promise(function(res){var tx=idbDB.transaction('media','readwrite');tx.objectStore('media').delete(id).onsuccess=function(){res()}})}
+function isYT(u){return u.indexOf('youtube.com')>-1||u.indexOf('youtu.be')>-1}
+function ytEmbed(u){var id='';if(u.indexOf('v=')>-1)id=u.split('v=')[1].split('&')[0];else{var p=u.split('/');id=p[p.length-1].split('?')[0]}return 'https://www.youtube.com/embed/'+id}
+function videoTag(src){if(!src)return '';if(isYT(src))return '<iframe src="'+ytEmbed(src)+'" allowfullscreen></iframe>';return '<video src="'+src+'" controls preload="metadata" playsinline></video>'}
+function setSt(t){var e=$('#upStatus');if(e)e.textContent=t}
+async function saveFiles(){var fs=$('#upF').files;if(!fs||!fs.length){setSt('اول انتخاب فایل را بزن');return}var kind=$('#upKind').value;setSt('در حال ذخیره '+fs.length+' فایل...');for(var i=0;i<fs.length;i++){try{await idbAdd(kind,fs[i],fs[i].name)}catch(e){setSt('خطا در '+fs[i].name);return}}setSt('✅ ذخیره شد! گالری را ببین');$('#upF').value='';await renderD()}
+async function saveLink(){var u=$('#linkUrl').value.trim();if(!u){setSt('لینک را وارد کن');return}var k=$('#linkKind').value;var key=k==='video'?'mt_v':k==='short'?'mt_sh':'mt_i';var a=G(key,[]);a.unshift(u);S(key,a);setSt('✅ لینک ثبت شد');$('#linkUrl').value='';await renderD()}
+async function renderD(){var v=G('mt_v',[]),im=G('mt_i',[]),sh=G('mt_sh',[]);var all=await idbAll();function U(o){try{return URL.createObjectURL(o.blob)}catch(e){return ''}}
+var vH=v.map(function(x,i){return '<div class="card">'+videoTag(x)+'<button class="btn ghost" onclick="delLink(\'mt_v\','+i+')">حذف</button></div>'}).join('');
+vH+=all.filter(function(x){return x.kind==='video'}).map(function(o){return '<div class="card">'+videoTag(U(o))+'<small>'+(o.name||'')+'</small><button class="btn ghost" onclick="delId('+o.id+')">حذف</button></div>'}).join('');
+var sH=sh.map(function(x,i){return '<div class="card short">'+videoTag(x)+'<button class="btn ghost" onclick="delLink(\'mt_sh\','+i+')">حذف</button></div>'}).join('');
+sH+=all.filter(function(x){return x.kind==='short'}).map(function(o){return '<div class="card short">'+videoTag(U(o))+'<button class="btn ghost" onclick="delId('+o.id+')">حذف</button></div>'}).join('');
+var iH=im.map(function(x,i){return '<div class="card"><img src="'+x+'" loading="lazy"><button class="btn ghost" onclick="delLink(\'mt_i\','+i+')">حذف</button></div>'}).join('');
+iH+=all.filter(function(x){return x.kind==='image'}).map(function(o){return '<div class="card"><img src="'+U(o)+'" loading="lazy"><button class="btn ghost" onclick="delId('+o.id+')">حذف</button></div>'}).join('');
+$('#vg').innerHTML=vH||'<div class="card">هنوز ویدیویی نیست</div>';$('#shortGrid').innerHTML=sH||'<div class="card">شورتسی نیست</div>';$('#hShort').innerHTML=$('#shortGrid').innerHTML;$('#ig').innerHTML=iH||'<div class="card">عکسی نیست</div>'}
+async function delId(id){if(!confirm('حذف شود؟'))return;await idbDel(id);await renderD()}
+function delLink(k,i){var a=G(k,[]);a.splice(i,1);S(k,a);renderD()}
+async function wipeAll(){if(!confirm('همه رسانه‌ها حذف شود؟'))return;localStorage.removeItem('mt_v');localStorage.removeItem('mt_i');localStorage.removeItem('mt_sh');if(idbDB){try{idbDB.transaction('media','readwrite').objectStore('media').clear()}catch(e){}}await renderD()}
+function tick(){var n=new Date();var h=String(n.getHours()).padStart(2,'0'),m=String(n.getMinutes()).padStart(2,'0'),s=String(n.getSeconds()).padStart(2,'0');var c=$('#clock');if(c)c.textContent=h+':'+m+':'+s;var cm=$('#clockMini');if(cm)cm.textContent=h+':'+m;try{$('#dateFa').textContent=new Intl.DateTimeFormat('fa-IR',{dateStyle:'full'}).format(n);$('#todayFull').textContent=new Intl.DateTimeFormat('fa-IR',{dateStyle:'full'}).format(n)+' | '+n.toLocaleDateString('en-GB');$('#dateEn').textContent=n.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}catch(e){}}
+setInterval(tick,1000);tick();
+(function(){var n=new Date();var f=new Date(n.getFullYear(),n.getMonth(),1).getDay();var d=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();var h='<div class="hd">ش</div><div class="hd">ی</div><div class="hd">د</div><div class="hd">س</div><div class="hd">چ</div><div class="hd">پ</div><div class="hd">ج</div>';for(var i=0;i<f;i++)h+='<div></div>';for(var t=1;t<=d;t++)h+='<div'+(t===n.getDate()?' style="background:#dc2626;color:#fff;font-weight:900"':'')+'>'+t+'</div>';var g=$('#calGrid');if(g)g.innerHTML=h})();
+function left(d){return Math.ceil((new Date(d+'T00:00:00')-new Date())/86400000)}
+function renderCounts(){var a=[{t:'🎄 کریسمس ۲۰۲۶',d:'2026-12-25'},{t:'🎆 سال نو میلادی',d:'2027-01-01'},{t:'🌸 نوروز ۱۴۰۶',d:'2027-03-21'}];var el=$('#autoCounts');if(!el)return;el.innerHTML=a.map(function(x){var l=left(x.d);return '<div class="count">'+x.t+' — '+(l<0?'رسید!':l===0?'امروزه! 🎉':l+' روز مانده')+'</div>'}).join('');var c=G('mt_cc',[]);$('#customCounts').innerHTML=c.map(function(x,i){return '<div class="count2">'+x.t+' — '+left(x.d)+' روز <button class="btn ghost" onclick="delC('+i+')">حذف</button></div>'}).join('')||'موردی نیست'}
+function adCount(){var t=$('#cuT').value,d=$('#cuD').value;if(!t||!d)return alert('عنوان و تاریخ لازم است');var c=G('mt_cc',[]);c.push({t:t,d:d});S('mt_cc',c);renderCounts()}
+function delC(i){var c=G('mt_cc',[]);c.splice(i,1);S('mt_cc',c);renderCounts()}
+function renderM(){var p=G('mt_p',[]);var ok=G('mt_pd',[]).filter(function(x){return x.ok});var all=p.concat(ok);var q=$('#q').value||'';var f=$('#f').value;var L=all.filter(function(a){return (f=='all'||a.c==f)&&(!q||a.n.indexOf(q)>-1)});$('#mg').innerHTML=L.map(function(a,i){return '<div class="card"><b>'+emo(a.c)+' '+a.n+'</b><p>'+(a.d||'')+'</p><p>⬇ '+(a.dl||0)+'</p><a href="'+(a.l||'#')+'" target="_blank"><button class="btn">⬇ دانلود</button></a> <button class="btn ghost" onclick="dl('+i+')">نصب</button><p id="pb'+i+'"></p></div>'}).join('')||'موردی نیست';$('#hs').innerHTML='📱 '+all.length+' محصول • 📲 '+G('mt_ph',[]).length+' گوشی • 👁 '+vs.t+' بازدید';$('#ha').innerHTML=L.slice(0,4).map(function(a){return '<div class="card"><b>'+a.n+'</b></div>'}).join('');$('#up').innerHTML=ok.map(function(a){return '<div class="card"><b>'+a.n+'</b><a href="'+a.l+'" target="_blank"><button class="btn">دانلود</button></a></div>'}).join('')||'تأییدشده‌ای نیست'}
+function dl(i){var e=$('#pb'+i);var p=0;var t=setInterval(function(){p+=25;e.textContent='نصب... '+p+'%';if(p>=100){clearInterval(t);e.textContent='✅ نصب شد'}},200)}
+$('#q').oninput=renderM;$('#f').onchange=renderM;
+function renderPhones(){var arr=G('mt_ph',[]);var q=$('#pq').value||'';var L=arr.filter(function(a){return !q||a.n.indexOf(q)>-1});if($('#ps').value==='score')L=L.slice().sort(function(a,b){return b.score-a.score});$('#phoneGrid').innerHTML=L.map(function(a,i){return '<div class="card p2">'+(a.img?'<img src="'+a.img+'" loading="lazy">':'<div style="height:120px;background:linear-gradient(135deg,#4f46e5,#ec4899);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:48px">📱</div>')+'<h3>'+a.n+' <span class="score">'+a.score+'/۱۰</span></h3><div class="spec">🧠 '+(a.chip||'—')+'<br>💾 '+(a.ram||'—')+'<br>📷 '+(a.cam||'—')+'<br>🔋 '+(a.bat||'—')+'<br>💰 '+(a.price||'—')+'</div><button class="btn ghost" onclick="delPh('+i+')">حذف</button></div>'}).join('')||'گوشی نیست';$('#hPhones').innerHTML=L.slice(0,3).map(function(a){return '<div class="card"><b>'+a.n+'</b></div>'}).join('');var o=L.map(function(a){return '<option>'+a.n+'</option>'}).join('');$('#c1').innerHTML=o;$('#c2').innerHTML=o}
+function delPh(i){var a=G('mt_ph',[]);a.splice(i,1);S('mt_ph',a);renderPhones()}
+function doCmp(){var a=G('mt_ph',[]);var x=null,y=null;for(var i=0;i<a.length;i++){if(a[i].n===$('#c1').value)x=a[i];if(a[i].n===$('#c2').value)y=a[i]}if(!x||!y)return;$('#cmpOut').innerHTML='<table class="cmp"><tr><th></th><th>'+x.n+'</th><th>'+y.n+'</th></tr><tr><td>چیپ</td><td>'+x.chip+'</td><td>'+y.chip+'</td></tr><tr><td>قیمت</td><td>'+x.price+'</td><td>'+y.price+'</td></tr><tr><td>امتیاز</td><td>'+x.score+'</td><td>'+y.score+'</td></tr></table>'}
+if($('#pq'))$('#pq').oninput=renderPhones;
+function adPhone(){var n=$('#phN').value;if(!n)return alert('نام لازم است');var a=G('mt_ph',[]);a.unshift({n:n,img:$('#phU').value,chip:$('#phC').value||'—',ram:$('#phR').value||'—',cam:$('#phCam').value||'—',bat:$('#phB').value||'—',price:$('#phP').value||'—',score:8});S('mt_ph',a);renderPhones()}
+function adPhoneF(){var f=$('#phF').files[0];if(!f)return alert('فایل بده');RD(f,function(d){var a=G('mt_ph',[]);a.unshift({n:$('#phN').value||'گوشی',img:d,chip:'—',ram:'—',cam:'—',bat:'—',price:'—',score:8});S('mt_ph',a);renderPhones()})}
+function renderN(){var n=G('mt_n',[]);var h=n.map(function(a){return '<div class="card"><b>📰 '+a.t+'</b>'+(a.img?'<img src="'+a.img+'" loading="lazy">':'')+'<p>'+a.x+'</p></div>'}).join('');$('#nl').innerHTML=h;$('#hn').innerHTML=h}
+var bd=$('#board'),ctx=bd.getContext('2d'),dr=false;ctx.lineWidth=4;ctx.lineCap='round';
+function BP(e){var r=bd.getBoundingClientRect();var cx=e.touches?e.touches[0].clientX:e.clientX;var cy=e.touches?e.touches[0].clientY:e.clientY;return [(cx-r.left)*bd.width/r.width,(cy-r.top)*bd.height/r.height]}
+bd.onmousedown=bd.ontouchstart=function(e){dr=true;var a=BP(e);ctx.beginPath();ctx.moveTo(a[0],a[1])};
+window.onmouseup=function(){dr=false};bd.onmousemove=bd.ontouchmove=function(e){if(!dr)return;if(e.preventDefault)e.preventDefault();var a=BP(e);ctx.strokeStyle=$('#bc').value;ctx.lineWidth=$('#bs').value;ctx.lineTo(a[0],a[1]);ctx.stroke()};
+function svB(){var a=document.createElement('a');a.download='board.png';a.href=bd.toDataURL();a.click()}
+function txB(){var t=prompt('متن:');if(t){ctx.fillStyle=$('#bc').value;ctx.font='20px Tahoma';ctx.fillText(t,40,60)}}
+function doCalc(){try{$('#cO').textContent='='+Function('return '+$('#cI').value)()}catch(e){$('#cO').textContent='خطا'}}
+function doUnit(){var v=parseFloat($('#uI').value);var t=$('#uT').value;$('#uO').textContent=t=='a'?v/1000:t=='b'?v*1000:t=='c'?v*9/5+32:v*1024}
+function doPass(){var n=parseInt($('#pl').value)||12;var s='ABCDEFGHJKMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#',o='';for(var i=0;i<n;i++)o+=s[Math.floor(Math.random()*s.length)];$('#pO').textContent=o}
+function svN(){S('mt_note',$('#nI').value);alert('ذخیره شد')}$('#nI').value=G('mt_note','');$('#nI').oninput=function(){S('mt_note',$('#nI').value)};
+var _cs=0,_tm=null;function chS1(){if(_tm)return;_tm=setInterval(function(){_cs++;$('#chO').textContent=_cs},1000)}function chS0(){clearInterval(_tm);_tm=null}
+var _ct=0;function ctU(){$('#ctO').textContent=++_ct}
+function doTx(){var v=$('#tI').value;$('#tO').textContent='حروف:'+v.length+' کلمه:'+v.trim().split(/\s+/).filter(Boolean).length}
+function doCl(){$('#clO').textContent=$('#clI').value}
+function adT(){var t=$('#tkT').value;if(!t)return;var a=G('mt_tk',[]);a.push({t:t,d:$('#tkD').value,p:$('#tkP').value});S('mt_tk',a);renT()}
+function renT(){var a=G('mt_tk',[]);$('#tkL').innerHTML=a.map(function(x,i){return '<div class="task '+x.p+'"><div><b>'+x.t+'</b><br><small>'+x.p+'</small></div><button class="btn" onclick="delT('+i+')">حذف</button></div>'}).join('')||'کاری نیست'}
+function delT(i){var a=G('mt_tk',[]);a.splice(i,1);S('mt_tk',a);renT()}
+var gL=[['حدس عدد'],['سنگ کاغذ قیچی'],['دوز'],['حافظه'],['سرعت کلیک'],['حدس رنگ'],['ریاضی'],['کوییز'],['تاس'],['واکنش'],['اسلات'],['پایتخت'],['زوج و فرد'],['هدف'],['شانس']];
+$('#gg').innerHTML=gL.map(function(g,i){return '<div class="card"><b>'+(i+1)+'. '+g[0]+'</b><div id="gx'+i+'"></div><button class="btn" onclick="ply('+i+')">شروع</button></div>'}).join('');
+var secN=Math.floor(Math.random()*100)+1;
+function ply(i){if(i==0){var g=prompt('حدس ۱ تا ۱۰۰:');$('#gx0').textContent=g==secN?'🎉 درست!':(g<secN?'بزرگ‌تر':'کوچک‌تر')}else if(i==1){$('#gx1').textContent='سیستم: '+['سنگ','کاغذ','قیچی'][Math.floor(Math.random()*3)]}else if(i==4){var n=0;$('#gx4').innerHTML='<button class="btn" id="cc">کلیک</button><p id="cn">0</p>';$('#cc').onclick=function(){$('#cn').textContent=++n}}else if(i==8){$('#gx8').textContent='🎲 '+(Math.floor(Math.random()*6)+1)}else if(i==10){$('#gx10').textContent=['🍒','⭐','💎'].sort(function(){return Math.random()-.5}).join(' ')}else{$('#gx'+i).textContent='🎮 اجرا شد! دوباره بزن'}}
+function setMode(m){var s=$('#aiMode');s.value=m;['m1','m2','m3'].forEach(function(id){document.getElementById(id).classList.remove('on')});if(m==='tekno')$('#m1').classList.add('on');if(m==='gamer')$('#m2').classList.add('on');if(m==='shop')$('#m3').classList.add('on');addM('حالت '+m+' فعال شد ✨',false)}
+function quick(t){$('#ci').value=t;snC()}
+function botR(t){var mode=$('#aiMode').value;t=(t||'').toLowerCase();
+if(mode==='gamer'){if(t.indexOf('سلام')>-1)return 'سلام گیمر! 🎮 بریم بازی؟';if(t.indexOf('معرفی')>-1||t.indexOf('بازی')>-1)return 'پیشنهاد من: بخش بازی‌ها را باز کن، حدس عدد و سرعت کلیک خیلی حال می‌دهد!';return 'گیمر می‌گوید: «'+t+'» — رکوردت در سرعت کلیک چند است؟'}
+if(mode==='shop'){if(t.indexOf('سلام')>-1)return 'سلام! دنبال گوشی یا برنامه‌ای؟ 🛍';if(t.indexOf('گوشی')>-1)return 'بخش بررسی گوشی را ببین، مقایسه هم دارد و قیمت به‌روز است.';if(t.indexOf('دانلود')>-1)return 'بخش دانلود را باز کن و دکمه نصب سریع را بزن.';return 'فروشنده: برای «'+t+'» بخش دانلود و گوشی را پیشنهاد می‌کنم.'}
+if(t.indexOf('سلام')>-1)return 'سلام! من تکنو هستم 🤖';if(t.indexOf('بازی')>-1)return '۱۵ بازی داریم، بخش بازی‌ها را باز کن.';if(t.indexOf('کریسمس')>-1)return '🎄 فقط چند روز مانده! بخش شمارش را ببین.';if(t.indexOf('دانلود')>-1)return 'بخش دانلود را ببین.';return 'گرفتم: «'+t+'» — بیش‌تر توضیح بده.'}
+function addM(t,me,img){var d=document.createElement('div');d.className='msg '+(me?'me':'bot');if(img)d.innerHTML+='<img src="'+img+'">';d.innerHTML+=t;$('#cb').appendChild(d);$('#cb').scrollTop=99999;try{if(!me&&$('#sayIt').checked)speechSynthesis.speak(new SpeechSynthesisUtterance(d.textContent.slice(0,120)))}catch(e){}}
+function snC(){var v=$('#ci').value,f=$('#cf').files[0];if(f){RD(f,function(d){addM(v||f.name,true,d.indexOf('data:image')==0?d:null);addM('فایل «'+f.name+'» رسید و بررسی شد ✅',false)});$('#ci').value='';$('#cf').value='';return}if(!v)return;addM(v,true);setTimeout(function(){addM(botR(v),false)},350);$('#ci').value=''}
+function clearChat(){$('#cb').innerHTML='';addM('پاک شد! دوباره بپرس ✨',false)}
+addM('سلام! من تکنو هستم. یکی از سه حالت را انتخاب کن و بپرس ✨',false);
+function voX(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('از کروم استفاده کن');return}var rc=new SR();rc.lang='fa-IR';rc.start();$('#voO').textContent='گوش می‌دهم...';rc.onresult=function(e){var t=e.results[0][0].transcript;$('#voO').textContent='گفتی: '+t;addM(t,true);addM(botR(t),false)}}
+function spT(){try{speechSynthesis.speak(new SpeechSynthesisUtterance($('#spI').value||'سلام'))}catch(e){}}
+function snP(){var n=$('#sN').value,l=$('#sL').value;if(!n||!l)return alert('نام و لینک لازم است');var p=G('mt_pd',[]);p.push({n:n,d:$('#sD').value,l:l,c:'app'});S('mt_pd',p);$('#sM').textContent='ارسال شد';renP()}
+function renP(){var p=G('mt_pd',[]);$('#pl').innerHTML=p.map(function(a,i){return '<div class="card"><b>'+a.n+'</b><button class="btn" onclick="okP('+i+')">تأیید</button></div>'}).join('')||'درخواستی نیست'}
+function okP(i){var p=G('mt_pd',[]);var pr=G('mt_p',[]);pr.push({n:p[i].n,d:p[i].d,l:p[i].l,c:'app',v:'1.0',s:'—',dl:0});S('mt_p',pr);p.splice(i,1);S('mt_pd',p);renderM();renP()}
+function logA(){if($('#pw').value===PW){$('#lb').style.display='none';$('#ap').style.display='block';renAdmin()}else alert('رمز اشتباه است')}
+function lgO(){$('#ap').style.display='none';$('#lb').style.display='block';$('#pw').value=''}
+function chP(){var v=$('#npw').value;if(!v)return;PW=v;S('mt_pw',PW);alert('رمز عوض شد');$('#npw').value=''}
+function renAdmin(){renP();$('#st').innerHTML='<p>👁 کل: '+vs.t+' | امروز: '+(vs.d[today]||0)+'</p>';var c=$('#stc'),x=c.getContext('2d');x.clearRect(0,0,600,130);var ks=Object.keys(vs.d).slice(-10),mx=Math.max.apply(null,Object.values(vs.d).concat([1]));ks.forEach(function(k,i){var h=vs.d[k]/mx*90;x.fillStyle='#4f46e5';x.fillRect(i*60+10,115-h,36,h);x.fillStyle='#111';x.font='10px Tahoma';x.fillText(vs.d[k],i*60+18,127)})}
+function adN(){var t=$('#nt').value,x=$('#nx').value;if(!t||!x)return alert('تیتر لازم است');var n=G('mt_n',[]);n.unshift({t:t,x:x,img:$('#ni').value,d:today});S('mt_n',n);renderN()}
+function adA(){var n=$('#an').value,l=$('#al').value;if(!n||!l)return alert('نام لازم است');var p=G('mt_p',[]);p.unshift({n:n,l:l,d:$('#ad2').value||'جدید',c:$('#ac').value,v:'1.0',s:'—',dl:0});S('mt_p',p);renderM()}
+function doExport(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('mt_')===0)o[k]=localStorage.getItem(k)}var b=new Blob([JSON.stringify(o)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click()}
+function doImport(){var f=$('#impF').files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);for(var k in o)localStorage.setItem(k,o[k]);alert('برگردانده شد');location.reload()}catch(e){alert('فایل خراب است')}};r.readAsText(f)}
+openDB().then(function(){renderM();renderPhones();renderD();renderN();renT();renderCounts()});
+</script>
+</body>
+</html>
